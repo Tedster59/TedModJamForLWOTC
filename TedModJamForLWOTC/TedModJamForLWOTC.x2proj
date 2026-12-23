@@ -49,6 +49,7 @@
     <Folder Include="Config\Frost Legion\Followers\Robotic\" />
     <Folder Include="Config\Frost Legion\Leaders\" />
     <Folder Include="Config\Frost Legion\Summons\" />
+    <Folder Include="Config\Full Shadow Report\" />
     <Folder Include="Config\Gene Mods\" />
     <Folder Include="Config\Gun Raise Animation\" />
     <Folder Include="Config\Immolator + Chemthrower Abilities\" />
@@ -712,6 +713,12 @@
       <SubType>Content</SubType>
     </Content>
     <Content Include="Config\Frost Legion\XCOM_Customize_This_Mod.ini">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Config\Full Shadow Report\XComUI_FullShadowReport_ConfigStructs.ini">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Config\Full Shadow Report\XComUI_FullShadowReport_DefaultConfig.ini">
       <SubType>Content</SubType>
     </Content>
     <Content Include="Config\Fuller Override\XComLWOTC_Fuller_Override.ini">
