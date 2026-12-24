@@ -64,7 +64,8 @@ static function X2AbilityTemplate FiredUp_LW()
 	Template.BuildNewGameStateFn = TypicalAbility_BuildGameState;
 	Template.BuildVisualizationFn = TypicalAbility_BuildVisualization;
     
-	Template.CustomFireAnim = 'HL_SignalPositive';
+	// HL_SignalPositive isn't in AS_Soldier. HL_SignalPoint is in both the soldier and SPARK animsets.
+	Template.CustomFireAnim = 'HL_SignalPoint';
 
 	Template.LostSpawnIncreasePerUse = class'X2AbilityTemplateManager'.default.StandardShotLostSpawnIncreasePerUse;
 	

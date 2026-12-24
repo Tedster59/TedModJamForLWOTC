@@ -72,7 +72,7 @@ static event OnPostTemplatesCreated()
 
 	if (Template != none)
     {
-		Template.CustomFireAnim = 'HL_SignalPositive';
+		Template.CustomFireAnim = 'HL_SignalPoint';
 		Template.BuildVisualizationFn = Airstrike_BuildVisualizationFixed;
 	}
 
