@@ -1,4 +1,4 @@
-class OPTC_FixStatMarkUps extends X2DownloadableContentInfo;
+class OPTC_FixStatMarkUps extends X2DownloadableContentInfo config(UI);
 
 var config array<name> ItemsToRemoveAim;
 

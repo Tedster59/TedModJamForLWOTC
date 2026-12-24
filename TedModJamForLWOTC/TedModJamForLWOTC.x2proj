@@ -1396,6 +1396,9 @@
     <Content Include="Src\TedModJamForLWOTC\Classes\OPTC_DogpileMelee.uc">
       <SubType>Content</SubType>
     </Content>
+    <Content Include="Src\TedModJamForLWOTC\Classes\OPTC_FixStatMarkUps.uc">
+      <SubType>Content</SubType>
+    </Content>
     <Content Include="Src\TedModJamForLWOTC\Classes\OPTC_FlamethrowerAbilities.uc">
       <SubType>Content</SubType>
     </Content>
