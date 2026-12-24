@@ -1375,6 +1375,9 @@
     <Content Include="Src\TedModJamForLWOTC\Classes\OPTC_CurbInfiniteActionEconomy.uc">
       <SubType>Content</SubType>
     </Content>
+    <Content Include="Src\TedModJamForLWOTC\Classes\OPTC_CombiWorkLab.uc">
+      <SubType>Content</SubType>
+    </Content>
     <Content Include="Src\TedModJamForLWOTC\Classes\OPTC_CursedEntourage.uc">
       <SubType>Content</SubType>
     </Content>
@@ -1493,6 +1496,9 @@
       <SubType>Content</SubType>
     </Content>
     <Content Include="Src\TedModJamForLWOTC\Classes\UIEventNoticesTactical_Ripple.uc">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Src\TedModJamForLWOTC\Classes\UIFacility_StaffSlot_CombiLab.uc">
       <SubType>Content</SubType>
     </Content>
     <Content Include="Src\TedModJamForLWOTC\Classes\UIUtilities_Image_Ripple.uc">
@@ -1675,6 +1681,9 @@
     <Content Include="Src\TedModJamForLWOTC\Classes\X2Effect_WOTC_APA_AddReaperHack.uc">
       <SubType>Content</SubType>
     </Content>
+    <Content Include="Src\TedModJamForLWOTC\Classes\X2EventListener_CombiLab.uc">
+      <SubType>Content</SubType>
+    </Content>
     <Content Include="Src\TedModJamForLWOTC\Classes\X2EventListener_Psi.uc">
       <SubType>Content</SubType>
     </Content>
@@ -1808,6 +1817,9 @@
       <SubType>Content</SubType>
     </Content>
     <Content Include="Src\TedModJamForLWOTC\Classes\X2StrategyElement_CorrosiveRoundsProject.uc">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Src\TedModJamForLWOTC\Classes\X2StrategyElement_CombiLabUpgrades.uc">
       <SubType>Content</SubType>
     </Content>
     <Content Include="Src\TedModJamForLWOTC\Classes\X2StrategyElement_CryoPriestAutopsy.uc">
