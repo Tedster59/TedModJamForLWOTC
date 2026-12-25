@@ -30,7 +30,7 @@ static function X2AbilityTemplate FlashRes25()
 
 	local X2AbilityTemplate				Template;
 
-	Template = PurePassive('FlashRes20', "img:///KetarosPkg_Abilities.UIPerk_3dglasses",, 'eAbilitySource_Perk');
+	Template = PurePassive('FlashRes25', "img:///KetarosPkg_Abilities.UIPerk_3dglasses",, 'eAbilitySource_Perk');
 
 	return Template;
 }
@@ -40,7 +40,7 @@ static function X2AbilityTemplate FlashRes33()
 
 	local X2AbilityTemplate				Template;
 
-	Template = PurePassive('FlashRes20', "img:///KetarosPkg_Abilities.UIPerk_3dglasses",, 'eAbilitySource_Perk');
+	Template = PurePassive('FlashRes33', "img:///KetarosPkg_Abilities.UIPerk_3dglasses",, 'eAbilitySource_Perk');
 
 	return Template;
 }
@@ -50,7 +50,7 @@ static function X2AbilityTemplate FlashRes50()
 
 	local X2AbilityTemplate				Template;
 
-	Template = PurePassive('FlashRes20', "img:///KetarosPkg_Abilities.UIPerk_3dglasses",, 'eAbilitySource_Perk');
+	Template = PurePassive('FlashRes50', "img:///KetarosPkg_Abilities.UIPerk_3dglasses",, 'eAbilitySource_Perk');
 
 	return Template;
 }
@@ -60,7 +60,7 @@ static function X2AbilityTemplate FlashRes67()
 
 	local X2AbilityTemplate				Template;
 
-	Template = PurePassive('FlashRes20', "img:///KetarosPkg_Abilities.UIPerk_3dglasses",, 'eAbilitySource_Perk');
+	Template = PurePassive('FlashRes67', "img:///KetarosPkg_Abilities.UIPerk_3dglasses",, 'eAbilitySource_Perk');
 
 	return Template;
 }
@@ -70,7 +70,7 @@ static function X2AbilityTemplate FlashRes75()
 
 	local X2AbilityTemplate				Template;
 
-	Template = PurePassive('FlashRes20', "img:///KetarosPkg_Abilities.UIPerk_3dglasses",, 'eAbilitySource_Perk');
+	Template = PurePassive('FlashRes75', "img:///KetarosPkg_Abilities.UIPerk_3dglasses",, 'eAbilitySource_Perk');
 
 	return Template;
 }
@@ -80,7 +80,7 @@ static function X2AbilityTemplate FlashRes100()
 
 	local X2AbilityTemplate				Template;
 
-	Template = PurePassive('FlashRes20', "img:///KetarosPkg_Abilities.UIPerk_3dglasses",, 'eAbilitySource_Perk');
+	Template = PurePassive('FlashRes100', "img:///KetarosPkg_Abilities.UIPerk_3dglasses",, 'eAbilitySource_Perk');
 
 	return Template;
 }
