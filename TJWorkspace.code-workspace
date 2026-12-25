@@ -5,6 +5,9 @@
 		},
 		{
 			"path": "D:/Steam/steamapps/common/XCOM 2 War of the Chosen SDK/Development/SrcOrig"
+		},
+		{
+			"path": "../../../../../../../Program Files (x86)/Steam/steamapps/common/XCOM 2 War of the Chosen SDK/Development/SrcOrig"
 		}
 	],
 	"settings": {}
