@@ -772,7 +772,7 @@
     <Content Include="Config\Immolator Overhaul\XComLW_Overhaul.ini">
       <SubType>Content</SubType>
     </Content>
-    <Content Include="Config\Immolator Overhaul\XComWeaponSkinReplacer.ini">
+    <Content Include="Config\Immolator Overhaul\XComImmolators.ini">
       <SubType>Content</SubType>
     </Content>
     <Content Include="Config\Iridar%27s Advent Arsenal\XComWeaponSkinReplacer.ini">
@@ -794,6 +794,9 @@
       <SubType>Content</SubType>
     </Content>
     <Content Include="Config\Jet Packs\XComJetPacks.ini">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Config\Jet Packs\XComJetPackSchematics.ini">
       <SubType>Content</SubType>
     </Content>
     <Content Include="Config\Jet Packs\XComJetPacksIncompatibleClasses.ini">
