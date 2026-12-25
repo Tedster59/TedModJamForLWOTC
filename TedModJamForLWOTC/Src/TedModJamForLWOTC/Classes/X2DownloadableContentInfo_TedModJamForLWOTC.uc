@@ -1079,3 +1079,123 @@ static function bool AbilityTagExpandHandler(string InString, out string OutStri
 
     return false;
 }
+
+// ---------- TEMPORARY TEST - native pod weights. Remove along with the TMJTest_ lists at the end of XComEncounterLists.ini ----------
+// Calls the native pod picker directly, so LWOTC's PostEncounterCreation rerolls never run. Changes no game states, but does use up synced random rolls.
+exec function Ted_TestNativeSpawnWeights(optional int NumPods = 2000)
+{
+	if (NumPods < 1 || NumPods > 5000)
+	{
+		class'Helpers'.static.OutputMsg("Number of pods per test must be 1 to 5000");
+		return;
+	}
+
+	if (XComGameState_HeadquartersXCom(`XCOMHISTORY.GetSingleGameStateObjectForClass(class'XComGameState_HeadquartersXCom', true)) == none)
+	{
+		class'Helpers'.static.OutputMsg("Load a campaign first");
+		return;
+	}
+
+	`Log("Native weight test: decimals 20%, round nearest 33%, round up 25%, round down 0%",,'TedLog');
+	RunNativeWeightTest("Follower, whole numbers (control, expect 20%)", '', 'TMJTest_Whole', 'AdvTrooperM1', 'AdvStunLancerM1', NumPods);
+	RunNativeWeightTest("Follower, decimals", '', 'TMJTest_Decimal', 'AdvTrooperM1', 'AdvStunLancerM1', NumPods);
+	RunNativeWeightTest("Leader, whole numbers (control, expect 20%)", 'TMJTest_LeaderWhole', 'TMJTest_Whole', 'AdvCaptainM1', 'AdvShieldBearerM2', NumPods);
+	RunNativeWeightTest("Leader, decimals", 'TMJTest_LeaderDecimal', 'TMJTest_Whole', 'AdvCaptainM1', 'AdvShieldBearerM2', NumPods);
+
+	`Log("Force level test at FL 10: correct entry 20%, last entry 50%, first entry 75%, all entries added 81%",,'TedLog');
+	RunNativeWeightTest("Follower, force levels", '', 'TMJTest_ForceLevel', 'AdvTrooperM1', 'AdvStunLancerM1', NumPods);
+	RunNativeWeightTest("Leader, force levels", 'TMJTest_LeaderForceLevel', 'TMJTest_Whole', 'AdvCaptainM1', 'AdvShieldBearerM2', NumPods);
+	`Log("Native weight test finished",,'TedLog');
+}
+
+// With no LeaderList, forces a captain as the leader and counts the follower. Otherwise counts the leader.
+static function RunNativeWeightTest(string Label, name LeaderList, name FollowerList, name UnitA, name UnitB, int NumPods)
+{
+	local XComTacticalMissionManager MissionManager;
+	local XComAISpawnManager SpawnManager;
+	local XComGameState_MissionSite MissionState;
+	local MissionDefinition MissionDef;
+	local MissionSchedule Schedule;
+	local ConfigurableEncounter Encounter;
+	local PodSpawnInfo SpawnInfo, EmptySpawnInfo;
+	local array<X2CharacterTemplate> SelectedTemplates;
+	local array<name> NoSitReps;
+	local float AlienLeaderWeight, AlienFollowerWeight;
+	local int LeaderForceLevelMod, i, Slot, CountA, CountB, CountOther, CountMissing;
+	local name Picked, LastOther;
+	local string Source, Msg;
+
+	MissionManager = `TACTICALMISSIONMGR;
+	SpawnManager = `SPAWNMGR;
+
+	// Use a real mission and its schedule if there is one, otherwise the first ones from config
+	foreach `XCOMHISTORY.IterateByClassType(class'XComGameState_MissionSite', MissionState)
+	{
+		if (MissionState.SelectedMissionData.SelectedMissionScheduleName != '')
+		{
+			MissionDef = MissionState.GeneratedMission.Mission;
+			MissionManager.GetMissionSchedule(MissionState.SelectedMissionData.SelectedMissionScheduleName, Schedule);
+			Source = "mission" @ MissionDef.sType;
+			break;
+		}
+	}
+	if (Source == "")
+	{
+		MissionDef = MissionManager.arrMissions[0];
+		Schedule = MissionManager.MissionSchedules[0];
+		Source = "config" @ MissionDef.sType;
+	}
+
+	Encounter.EncounterID = 'TMJTest_Encounter';
+	Encounter.MaxSpawnCount = 2;
+	Encounter.MaxRequiredAlertLevel = 1000;
+	Encounter.MaxRequiredForceLevel = 99;
+	Encounter.ReinforcementCountdown = 1;
+	Encounter.TeamToSpawnInto = eTeam_Alien;
+	Encounter.EncounterLeaderSpawnList = LeaderList;
+	Encounter.EncounterFollowerSpawnList = FollowerList;
+	if (LeaderList == '')
+	{
+		Encounter.EncounterLeaderSpawnList = 'TMJTest_LeaderWhole';
+		Encounter.ForceSpawnTemplateNames.AddItem('AdvCaptainM1');
+		Slot = 1;
+	}
+
+	for (i = 0; i < NumPods; i++)
+	{
+		// The native code tracks these between pods, so start fresh every time
+		SpawnInfo = EmptySpawnInfo;
+		SelectedTemplates.Length = 0;
+		AlienLeaderWeight = 0.0;
+		AlienFollowerWeight = 0.0;
+		LeaderForceLevelMod = 0;
+
+		SpawnManager.SelectSpawnGroup(SpawnInfo, MissionDef, Schedule, NoSitReps, Encounter, 10, 2, SelectedTemplates, AlienLeaderWeight, AlienFollowerWeight, LeaderForceLevelMod);
+
+		if (SpawnInfo.SelectedCharacterTemplateNames.Length <= Slot)
+		{
+			CountMissing++;
+			continue;
+		}
+
+		Picked = SpawnInfo.SelectedCharacterTemplateNames[Slot];
+		if (Picked == UnitA)
+		{
+			CountA++;
+		}
+		else if (Picked == UnitB)
+		{
+			CountB++;
+		}
+		else
+		{
+			CountOther++;
+			LastOther = Picked;
+		}
+	}
+
+	Msg = Label $ ":" @ UnitA @ (100.0 * CountA / Max(CountA + CountB, 1)) $ "% (" $ CountA @ "vs" @ CountB @ UnitB $ "), other" @ CountOther @ LastOther $ ", missing" @ CountMissing $ ", using" @ Source;
+	`Log(Msg,,'TedLog');
+	class'Helpers'.static.OutputMsg(Msg);
+}
+// ---------- END TEMPORARY TEST ----------
