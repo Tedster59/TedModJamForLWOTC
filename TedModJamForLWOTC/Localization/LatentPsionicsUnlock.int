@@ -1,5 +1,5 @@
 [LPUtilities]
-PsionTitle="Psion"
+PsionClassTitle="Psion"
 PsionDescription="Mutare ad Custodiam. A latent psionic that we have discovered within our own troops, they wield the alien's greatest powers against them."
 
 PsionRankIcons[0]="UILibrary_Common.psirank_initiate"
